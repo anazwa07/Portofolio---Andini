@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projek — Andini Azhara Waruwu</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300..900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sun: #FFC52E;
+    --sun-deep: #F2A900;
+    --lav: #B6A6FF;
+    --ink: #1E1B16;
+    --cream: #FFF8EC;
+    --paper: #FFFDF6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .display{font-family:'Fraunces', serif;}
+  .hand{font-family:'Caveat', cursive;}
+  .container{max-width:1100px; margin:0 auto; padding:0 28px;}
+  a{color:inherit;}
+
+  .dots{
+    background-image: radial-gradient(var(--ink) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    background-position: -10px -10px;
+    opacity:.06;
+    position:absolute; inset:0; pointer-events:none;
+  }
+
+  /* NAV */
+  nav{position:sticky; top:0; z-index:200; background:var(--cream); border-bottom:3px solid var(--ink);}
+  nav .container{display:flex; justify-content:space-between; align-items:center; height:74px;}
+  .logo{font-family:'Fraunces', serif; font-weight:900; font-size:1.4rem; letter-spacing:-0.5px;}
+  .logo .dot{color:var(--sun-deep);}
+  .nav-links{display:flex; gap:6px; list-style:none; align-items:center;}
+  .nav-links a{
+    text-decoration:none; color:var(--ink); font-weight:600; font-size:.95rem;
+    padding:8px 16px; border-radius:30px; transition:.2s;
+  }
+  .nav-links a:hover{background:var(--ink); color:var(--cream);}
+  .nav-links a.cta{
+    background:var(--sun); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+  }
+  .nav-links a.cta:hover{background:var(--ink); color:var(--sun); box-shadow:3px 3px 0 var(--sun);}
+  .hamburger{display:none; cursor:pointer; font-size:1.6rem; background:none; border:none; color:var(--ink);}
+
+  /* PAGE HEADER */
+  .page-head{position:relative; padding:70px 0 50px; text-align:center; overflow:hidden;}
+  .page-head .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:.85rem;
+    text-transform:uppercase; letter-spacing:2px; background:var(--ink); color:var(--cream);
+    padding:8px 16px; border-radius:30px; margin-bottom:20px;
+  }
+  .page-head .blob{width:8px; height:8px; border-radius:50%; background:var(--sun); display:inline-block;}
+  .page-head h1{font-size:3.4rem; font-weight:900; letter-spacing:-1.5px; margin-bottom:14px;}
+  .page-head h1 .accent{color:var(--sun-deep); position:relative; display:inline-block;}
+  .page-head h1 .accent svg{position:absolute; left:-4%; bottom:-6px; width:108%; z-index:-1;}
+  .page-head p{max-width:520px; margin:0 auto; color:#5a5347; font-size:1.05rem;}
+
+  /* FILTER TABS */
+  .filters{
+    display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:40px 0 10px;
+  }
+  .filter-btn{
+    border:2.5px solid var(--ink); border-radius:50px; padding:10px 22px;
+    background:var(--paper); font-weight:700; font-size:.9rem; cursor:pointer;
+    transition:.2s; box-shadow:4px 4px 0 var(--ink);
+  }
+  .filter-btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--sun-deep);}
+  .filter-btn.active{
+    background:var(--sun); box-shadow:2px 2px 0 var(--ink); transform:translate(2px,2px);
+  }
+
+  /* PROJECT GRID */
+  .proj-section{padding:50px 0 100px;}
+  .proj-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:28px;
+  }
+  .proj-card{
+    border:3px solid var(--ink); border-radius:22px; background:var(--paper);
+    overflow:hidden; display:flex; flex-direction:column; transition:.25s;
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .proj-card:hover{transform:translate(-3px,-3px); box-shadow:10px 10px 0 var(--sun-deep);}
+  .proj-card.featured{grid-column:span 2;}
+  .proj-card.featured .proj-inner{display:grid; grid-template-columns:1fr 1.2fr;}
+  @media(max-width:900px){
+    .proj-card.featured .proj-inner{grid-template-columns:1fr;}
+  }
+
+  .proj-media{
+    background:var(--lav); display:flex; align-items:center; justify-content:center;
+    font-size:5rem; border-bottom:3px solid var(--ink); min-height:180px; position:relative;
+  }
+  .proj-card.featured .proj-media{border-bottom:none; border-right:3px solid var(--ink); min-height:280px;}
+  @media(max-width:900px){
+    .proj-card.featured .proj-media{border-right:none; border-bottom:3px solid var(--ink);}
+  }
+  .proj-media .tape{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:80px; height:26px; background:rgba(255,197,46,.85); border:1px solid var(--ink);
+  }
+
+  .proj-body{padding:26px; display:flex; flex-direction:column; flex:1;}
+  .proj-card.featured .proj-body{padding:34px;}
+  .proj-cat{
+    display:inline-block; font-size:.72rem; font-weight:800; text-transform:uppercase;
+    letter-spacing:1.5px; color:var(--ink); background:var(--sun); border:2px solid var(--ink);
+    border-radius:30px; padding:4px 14px; margin-bottom:14px; align-self:flex-start;
+  }
+  .proj-body h3{font-family:'Fraunces',serif; font-weight:800; font-size:1.35rem; margin-bottom:10px; letter-spacing:-0.5px;}
+  .proj-card.featured .proj-body h3{font-size:1.9rem;}
+  .proj-body p{color:#5a5347; font-size:.94rem; flex:1; margin-bottom:18px; line-height:1.6;}
+  .proj-tags{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .proj-tag{
+    font-size:.78rem; font-weight:700; border:1.5px solid var(--ink); border-radius:8px;
+    padding:4px 10px; background:var(--cream);
+  }
+  .proj-link{
+    display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none;
+    border:2.5px solid var(--ink); border-radius:50px; padding:10px 22px; align-self:flex-start;
+    box-shadow:4px 4px 0 var(--ink); transition:.2s; font-size:.92rem;
+  }
+  .proj-link:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); background:var(--sun);}
+  .proj-link.disabled{
+    color:#9c9486; border-color:#cfc9bc; box-shadow:4px 4px 0 #cfc9bc; cursor:default;
+  }
+  .proj-link.disabled:hover{transform:none; box-shadow:4px 4px 0 #cfc9bc; background:none;}
+
+  @media(max-width:768px){
+    .proj-grid{grid-template-columns:1fr;}
+    .proj-card.featured{grid-column:span 1;}
+    .page-head h1{font-size:2.4rem;}
+    .nav-links{
+      position:absolute; top:74px; left:0; right:0; background:var(--cream);
+      flex-direction:column; padding:20px; gap:10px; display:none;
+      border-bottom:3px solid var(--ink);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{width:100%; text-align:center;}
+    .hamburger{display:block;}
+  }
+
+  /* FOOTER */
+  footer{background:var(--ink); color:var(--cream); padding:50px 0 30px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; margin-bottom:30px;}
+  .foot-logo{font-family:'Fraunces',serif; font-weight:900; font-size:1.8rem;}
+  .foot-logo .dot{color:var(--sun);}
+  .foot-links{display:flex; gap:14px;}
+  .foot-links a{
+    border:2px solid var(--cream); border-radius:50%; width:46px; height:46px;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    font-size:1.1rem; transition:.2s;
+  }
+  .foot-links a:hover{background:var(--sun); border-color:var(--sun); color:var(--ink);}
+  .foot-bottom{border-top:1px solid #444; padding-top:18px; font-size:.85rem; color:#cfc9bc; text-align:center;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="logo">Andini<span class="dot">.</span>AZWA</div>
+      <ul class="nav-links" :class="{open:menuOpen}">
+        <li><a href="cekport.html" @click="menuOpen=false">Beranda</a></li>
+        <li><a href="cekport.html#about" @click="menuOpen=false">Tentang</a></li>
+        <li><a href="cekport.html#skills" @click="menuOpen=false">Keahlian</a></li>
+        <li><a href="projects.html" class="cta">Projek</a></li>
+      </ul>
+      <button class="hamburger" @click="menuOpen=!menuOpen">☰</button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-head">
+    <div class="dots"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="eyebrow"><span class="blob"></span> Portfolio Projek</div>
+      <h1>
+        Karya & <span class="accent">Eksperimen
+          <svg viewBox="0 0 300 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M2 18 C 80 6, 220 6, 298 16" stroke="#FFC52E" stroke-width="14" fill="none" stroke-linecap="round"/></svg>
+        </span>
+      </h1>
+      <p>Kumpulan tugas, latihan coding, dan rancangan desain yang sudah aku kerjakan. Setiap projek punya cerita dan pelajarannya sendiri.</p>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <div class="container">
+    <div class="filters">
+      <button class="filter-btn" :class="{active: activeFilter==='Semua'}" @click="activeFilter='Semua'">Semua</button>
+      <button class="filter-btn" v-for="c in categories" :key="c" :class="{active: activeFilter===c}" @click="activeFilter=c">{{ c }}</button>
+    </div>
+  </div>
+
+  <!-- PROJECT GRID -->
+  <section class="proj-section">
+    <div class="container">
+      <div class="proj-grid">
+        <div class="proj-card" v-for="p in filteredProjects" :key="p.title" :class="{featured: p.featured}">
+          <div class="proj-inner" :style="p.featured ? '' : 'display:contents'">
+            <div class="proj-media" :style="{background: p.color}">
+              <div class="tape" v-if="p.featured"></div>
+              {{ p.icon }}
+            </div>
+            <div class="proj-body">
+              <span class="proj-cat">{{ p.category }}</span>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.desc }}</p>
+              <div class="proj-tags">
+                <span class="proj-tag" v-for="t in p.tags" :key="t">{{ t }}</span>
+              </div>
+              <a v-if="p.link" :href="p.link" target="_blank" class="proj-link">Lihat Detail →</a>
+              <span v-else class="proj-link disabled">Link Segera Tersedia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p v-if="filteredProjects.length===0" style="text-align:center; color:#9c9486; margin-top:40px;">
+        Belum ada projek pada kategori ini.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-logo">Andini<span class="dot">.</span>AZWA</div>
+          <p style="color:#cfc9bc; margin-top:8px; max-width:280px;">Terima kasih sudah melihat-lihat karyaku. Sampai jumpa di projek selanjutnya!</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://instagram.com/anazwa_99" target="_blank" title="Instagram">📷</a>
+          <a href="#" target="_blank" title="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        © 2026 Andini Azhara Waruwu — Sketchbook Studio Theme
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data(){
+    return {
+      menuOpen: false,
+      activeFilter: 'Semua',
+
+      /* ============================================
+         EDIT PROJEK DI SINI
+         - title    : nama projek
+         - category : salah satu dari categories di atas
+         - icon     : emoji untuk thumbnail
+         - color    : warna background thumbnail (hex/var)
+         - desc     : deskripsi singkat
+         - tags     : array tag/teknologi (boleh kosong [])
+         - link     : url projek, atau null jika belum ada
+         - featured : true untuk kartu besar (lebar 2 kolom)
+      ============================================= */
+      projects: [
+        {
+          title: 'Design Aplikasi Emergency Call — SiagaID',
+          category: 'UI/UX',
+          icon: '🚨',
+          color: 'var(--lav)',
+          desc: 'Rancangan UI/UX untuk aplikasi layanan darurat yang menghubungkan masyarakat dengan rumah sakit, polisi, SAR, dan pemadam kebakaran. Dikerjakan sebagai tugas mata kuliah Interaksi Manusia & Komputer (IMK), berfokus pada kemudahan akses bantuan dalam situasi kritis.',
+          tags: ['Figma', 'UI/UX', 'IMK', 'Group Project'],
+          link: 'https://www.figma.com/design/b8J3FBAc9CPiyPvrqVFwRS/SiagaID---Project-Group-5?node-id=0-1&p=f&t=4nwuwS2uBe9pqZNO-0',
+          featured: true,
+        },
+        {
+          title: 'Tugas TIK — Kelompok 2',
+          category: 'TIK',
+          icon: '💻',
+          color: 'var(--sun)',
+          desc: 'Projek kelompok mata pelajaran TIK berupa blog informatif yang dikerjakan secara kolaboratif bersama teman sekelas.',
+          tags: ['Blogspot', 'Kelompok'],
+          link: 'https://kelompok2keceee.blogspot.com/',
+          featured: false,
+        },
+        {
+          title: 'Kalkulator Python',
+          category: 'Python',
+          icon: '🐍',
+          color: '#FFE08A',
+          desc: 'Program kalkulator sederhana menggunakan Python untuk operasi aritmatika dasar (tambah, kurang, kali, bagi).',
+          tags: ['Python', 'Latihan'],
+          link: null,
+          featured: false,
+        },
+        {
+          title: 'OUH Web',
+          category: 'Web',
+          icon: '📝',
+          color: '#FFD6E0',
+          desc: 'Website edukatif yang menyajikan informasi lengkap tentang spesies orangutan, habitatnya, dan upaya konservasi, dengan tujuan meningkatkan kesadaran dan pendidikan tentang pelestarian satwa langka ini.',
+          tags: ['PHP','TailwindCSS','JavaScript','MySQL'],
+          link: 'https://orangutanhaven.byethost7.com/index',
+          featured: false,
+        },
+        {
+          title: 'Profil Data Orang Utan OUH',
+          category: 'Java Project',
+          icon: '🐍',
+          color: '#FFE08A',
+          desc: 'Website edukatif yang menyajikan informasi lengkap tentang spesies orangutan, habitatnya, dan upaya konservasi, dengan tujuan meningkatkan kesadaran dan pendidikan tentang pelestarian satwa langka ini.',
+          tags: ['Java','JavaFX','AI','MySQL'],
+          link: null,
+          featured: false,
+        },
+        
+      ],
+    }
+  },
+  computed: {
+    filteredProjects(){
+      if(this.activeFilter === 'Semua') return this.projects;
+      return this.projects.filter(p => p.category === this.activeFilter);
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

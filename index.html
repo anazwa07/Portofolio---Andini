@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andini Azhara Waruwu — Portfolio</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300..900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sun: #FFC52E;       /* Pantone-ish Vibrant Yellow */
+    --sun-deep: #F2A900;
+    --lav: #B6A6FF;       /* Lavender accent */
+    --ink: #1E1B16;       /* Near-black warm */
+    --cream: #FFF8EC;     /* Warm paper */
+    --paper: #FFFDF6;
+    --line: #1E1B16;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+
+    <button class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full border border-darkco/10 dark:border-dark-surface hover:border-macha dark:hover:border-macha transition-all cursor-pointer bg-transparent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide w-3.5 h-3.5 text-macha flex-shrink-0 lucide-globe-icon lucide-globe w-3.5 h-3.5 text-macha flex-shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><span class="text-darkco/70 dark:text-dark-muted">ID</span></button>
+    
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  .display{font-family:'Fraunces', serif;}
+  .hand{
+    font-family:'Caveat', cursive;
+    font-size: 1.6rem;
+}
+  .container{max-width:1100px; margin:0 auto; padding:0 28px;}
+  a{text-decoration:none; color:inherit;}
+
+  /* TEXTURE: dot grid background */
+  .dots{
+    background-image: radial-gradient(var(--ink) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    background-position: -10px -10px;
+    opacity:.06;
+    position:absolute; inset:0; pointer-events:none;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:200;
+    background:var(--cream);
+    border-bottom:3px solid var(--ink);
+  }
+  nav .container{
+    display:flex; justify-content:space-between; align-items:center; height:74px;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:900; font-size:1.4rem; letter-spacing:-0.5px;
+  }
+  .logo .dot{color:var(--sun-deep);}
+  .nav-links{display:flex; gap:6px; list-style:none; align-items:center;}
+  .nav-links a{
+    font-family: 'Space Grotesk', sans-serif;
+    text-decoration:none; color:var(--ink); font-weight:600; font-size:.95rem;
+    padding:8px 16px; border-radius:30px; transition:.2s;
+  }
+  .nav-links a:hover{background:var(--ink); color:var(--cream);}
+  .nav-links a.cta{
+    background:var(--sun); border:2px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .nav-links a.cta:hover{background:var(--ink); color:var(--sun); box-shadow:3px 3px 0 var(--sun);}
+  .hamburger{display:none; cursor:pointer; font-size:1.6rem; background:none; border:none; color:var(--ink);}
+
+  /* HERO */
+  .hero{
+    position:relative; padding:90px 0 60px; overflow:hidden;
+  }
+  .hero .container{
+    display:grid; grid-template-columns:1.2fr 1fr; gap:50px; align-items:center; position:relative; z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:2px;
+    background:var(--ink); color:var(--cream); padding:8px 16px; border-radius:30px;
+    margin-bottom:22px;
+  }
+  .eyebrow .blob{width:8px; height:8px; border-radius:50%; background:var(--sun); display:inline-block;}
+  .hero h1{
+    font-family: 'Fraunces', serif; font-size:4rem; line-height:1.02; font-weight:900; letter-spacing:-2px; margin-bottom:18px;
+  }
+  .hero h1 .accent{
+    color:var(--sun-deep); position:relative; display:inline-block;
+  }
+  .hero h1 .accent svg{position:absolute; left:-4%; bottom:-6px; width:108%; z-index:-1;}
+  .hero .sub{
+    font-family: 'Space Grotesk',sans-serif;
+    font-size:1.15rem;
+    line-height: 1.5; 
+    max-width:480px; 
+    color:#5a5347; 
+    margin-bottom:30px;
+  }
+  .hero .sub strong{color:var(--ink);}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family: 'Space-Srotesk', sans-serif; padding:14px 30px; border-radius:40px; font-weight:700;
+    border:2.5px solid var(--ink); display:inline-flex; align-items:center; gap:8px;
+    transition:.2s; font-size:.98rem;
+  }
+  .btn-solid{background:var(--ink); color:var(--cream); box-shadow:5px 5px 0 var(--sun);}
+  .btn-solid:hover{box-shadow:2px 2px 0 var(--sun); transform:translate(3px,3px);}
+  .btn-line{background:transparent; box-shadow:5px 5px 0 var(--lav);}
+  .btn-line:hover{box-shadow:2px 2px 0 var(--lav); transform:translate(3px,3px);}
+
+  /* HERO VISUAL: Sticker collage */
+  .hero-visual{position:relative; height:420px;}
+  .sticker{
+    position:absolute; border:3px solid var(--ink); border-radius:18px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-weight:700;
+  }
+  .sticker.s1{
+    width:230px; height:230px; background:var(--sun); top:10px; left:40px;
+    border-radius:50%; font-family:'Fraunces',serif; font-size:4.2rem; font-weight:900;
+    box-shadow:8px 8px 0 var(--ink); transform:rotate(-6deg);
+    flex-direction:column;
+  }
+  .sticker.s1 small{font-family:'Fraunces',sans-serif; font-size:.85rem; font-weight:700; letter-spacing:2px; margin-top:4px;}
+  .sticker.s2{
+    width:170px; padding:18px; background:var(--paper); top:230px; left:0;
+    transform:rotate(-4deg); box-shadow:6px 6px 0 var(--lav);
+    font-family:'Caveat',cursive; font-size:1.8rem; line-height:1.1;
+  }
+  .sticker.s3{
+    width:150px; padding:16px; background:var(--lav); top:30px; right:10px;
+    transform:rotate(8deg); box-shadow:6px 6px 0 var(--ink);
+    font-family:'Fraunces',serif; font-size:.9rem; line-height:1.4;
+  }
+  .sticker.s4{
+    width:190px; padding:16px; background:var(--ink); color:var(--cream); top:260px; right:20px;
+    transform:rotate(5deg); box-shadow:6px 6px 0 var(--sun);
+    font-family:'Fraunces',serif; font-size:.85rem;
+  }
+  .sticker.s4 .tape{
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:60px; height:22px; background:rgba(255,197,46,.85); border:1px solid var(--ink);
+  }
+
+  /* SECTION HEADERS */
+  section{padding:80px 0;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:46px;}
+  .sec-head .num{
+    font-family:'Fraunces',serif; font-weight:900; font-size:1rem; color:var(--sun-deep);
+    border:2px solid var(--ink); border-radius:50%; width:46px; height:46px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:10px;
+  }
+  .sec-head h2{font-family: 'Fraunces', serif; font-size:2.8rem; font-weight:900; letter-spacing:-1.5px; line-height:1.05;}
+  .sec-head p{font-family: 'Fraunces',serif; max-width:380px; color:#5a5347; font-size:.98rem;}
+
+  /* ABOUT */
+  .about{background:var(--ink); color:var(--cream); position:relative;}
+  .about .container{position:relative; z-index:1;}
+  .about .sec-head h2, .about .sec-head .num{color:var(--cream); border-color:var(--sun);}
+  .about .sec-head p{color:#cfc9bc;}
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr; /* Kolom tengah sedikit lebih lebar untuk Filosofi */
+    gap: 18px;
+    align-items: start;
+  }
+
+.about-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Jarak vertikal antar kotak */
+}
+/* Kolom kanan diset flex agar Target dan Hobi menempel rapat ke atas */
+.display-flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* RESPONSIF: Agar saat dibuka di HP, susunannya kembali rapi berderet ke bawah */
+@media(max-width:900px){
+  .about-grid {
+    column-count: 2;
+  }
+}
+
+@media(max-width: 640px) {
+  .about-grid {
+    column-count: 1; /* Menjadi 1 kolom berderet di HP */
+  }
+}
+  .about-card{
+    background:#2A2620; border:2px solid #3d382f; border-radius:16px; padding:26px;
+    transition:.25s; display: inline-block;width: 100%; margin-bottom: 0;
+  }
+  .about-card:hover{border-color:var(--sun); transform:translateY(-4px);}
+  .about-card .ic{font-size:1.8rem; margin-bottom:14px;}
+  .about-card h4{font-family:'Fraunces',serif; font-weight:850; font-size:1.25rem; margin-bottom:8px;}
+  .about-card p{font-family: 'Space Grotesk',sans-serif; font-size:0.95rem; color:#cfc9bc; line-height:1.5; line-height: 1.4;}
+  .about-card.wide{grid-column:span 2;}
+  .quote-card{
+    background:var(--sun); color:var(--ink); border:2px solid var(--sun);
+  }
+  .quote-card .hand{font-size:2rem; line-height:1.2;}
+
+  /* SKILLS - tag cloud style */
+  .skills-wrap{display:flex; flex-wrap:wrap; gap:16px;}
+  .skill-pill{
+    border:2.5px solid var(--ink); border-radius:50px; padding:22px 30px;
+    display:flex; align-items:center; gap:16px; background:var(--paper);
+    box-shadow:5px 5px 0 var(--ink); transition:.2s; flex:1; min-width:260px;
+  }
+  .skill-pill:hover{transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--sun-deep);}
+  .skill-pill .ic{
+    width:56px; height:56px; border-radius:50%; background:var(--lav);
+    display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0;
+    border:2px solid var(--ink);
+  }
+  .skill-pill h4{font-family:'Fraunces',serif; font-weight:850; font-size:1.25rem; margin-bottom:4px;}
+  .skill-pill p{font-family: 'Space Grotesk', sans-serif; font-size:0.95rem; color:#5a5347; line-height: 1.4;}
+
+  /* EXPERIENCE - ticket style */
+  .exp-list{display:flex; flex-direction:column; gap:20px;}
+  .exp-item{
+    display:grid; grid-template-columns:120px 1fr; border:2.5px solid var(--ink);
+    border-radius:16px; overflow:hidden; background:var(--paper);
+  }
+  .exp-item .badge{
+    background:var(--lav); display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:900; font-size:1.1rem; text-align:center;
+    border-right:2.5px solid var(--ink); padding:10px;
+  }
+  .exp-item .body{padding:22px 26px;}
+  .exp-item h4{font-family:'Fraunces',serif; font-weight:850; font-size:1.25rem; margin-bottom:6px; letter-spacing: -0.3px;}
+  .exp-item p{font-family: 'Space Grotesk', sans-serif; color:#5a5347; font-size:.92rem; font-size: 0.95rem; line-height: 1.4;}
+
+  @media(max-width:640px){
+    .exp-item{grid-template-columns:1fr;}
+    .exp-item .badge{border-right:none; border-bottom:2.5px solid var(--ink); padding:10px;}
+  }
+
+
+  /* PROJECT TEASER -> page 2 */
+  .proj-teaser{
+    background:var(--lav); border:3px solid var(--ink); border-radius:24px;
+    padding:60px 40px; text-align:center; position:relative; overflow:hidden;
+  }
+  .proj-teaser h2{font-size:2.4rem; font-weight:900; letter-spacing:-1px; margin-bottom:14px;}
+  .proj-teaser p{font-family: 'Space Grotesk', sans-serif; max-width:500px; margin:0 auto 28px; color:#33302a;}
+  .proj-grid-preview{
+    display:flex; justify-content:center; gap:14px; margin-bottom:30px; flex-wrap:wrap;
+  }
+  .preview-chip{
+    font-family: 'Space Grotesk', sans-serif;
+    background:var(--paper); border:2px solid var(--ink); border-radius:12px;
+    padding:10px 18px; font-weight:700; font-size:.85rem; transform:rotate(-2deg);
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .preview-chip:nth-child(2){transform:rotate(2deg);}
+  .preview-chip:nth-child(3){transform:rotate(-1deg);}
+  .preview-chip:nth-child(4){transform:rotate(3deg);}
+
+  @media(max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  /* GOAL */
+  .goal{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+  }
+  .goal-visual{
+    border:3px solid var(--ink); border-radius:24px; aspect-ratio:1/1;
+    background:repeating-linear-gradient(135deg, var(--sun) 0 18px, var(--paper) 18px 36px);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .goal-visual .center-card{
+    background:var(--ink); color:var(--cream); border-radius:20px; padding:36px;
+    text-align:center; width:75%; box-shadow:8px 8px 0 var(--lav);
+  }
+  .goal-visual .center-card .hand{font-size:2.2rem; color:var(--sun); display:block; margin-bottom:6px;}
+  .goal-visual .center-card span{font-size:.9rem; color:#cfc9bc;}
+  .goal h2{font-size:2.6rem; font-weight:900; letter-spacing:-1.5px; margin-bottom:18px;}
+  .goal p{font-family: 'Space Grotesk', sans-serif; color:#5a5347; margin-bottom:14px; font-size:1.02rem;}
+
+  @media(max-width:768px){
+    .goal{grid-template-columns:1fr;}
+    .goal-visual{order:-1; max-width:320px; margin:0 auto;}
+  }
+
+  /* FOOTER */
+  footer{background:var(--ink); color:var(--cream); padding:60px 0 30px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; margin-bottom:40px;}
+  .foot-logo{font-family:'Fraunces',serif; font-weight:900; font-size:2rem;}
+  .foot-logo .dot{color:var(--sun);}
+  .foot-links{display:flex; gap:14px;}
+  .foot-links a{
+    border:2px solid var(--cream); border-radius:50%; width:48px; height:48px;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    font-size:1.2rem; transition:.2s;
+  }
+  .foot-links a:hover{background:var(--sun); border-color:var(--sun); color:var(--ink);}
+  .foot-bottom{
+    border-top:1px solid #444; padding-top:20px; font-size:.85rem; color:#cfc9bc;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero .container{grid-template-columns:1fr;}
+    .hero-visual{height:340px; margin-top:20px;}
+    .about-grid{grid-template-columns:repeat(2,1fr);}
+    .about-card.wide{grid-column:span 2;}
+  }
+  @media(max-width:640px){
+    .hero h1{font-size:2.6rem;}
+    .nav-links{
+      position:absolute; top:74px; left:0; right:0; background:var(--cream);
+      flex-direction:column; padding:20px; gap:10px; display:none;
+      border-bottom:3px solid var(--ink);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{width:100%; text-align:center;}
+    .hamburger{display:block;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-card.wide{grid-column:span 1;}
+    .sec-head h2{font-size:2rem;}
+    .proj-teaser h2{font-size:1.8rem;}
+  }
+  /* --- ANIMASI OTOMATIS MENGAPUNG (FLOATING) --- */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+  100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+}
+
+@keyframes float-reverse {
+  0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(8px) rotate(var(--rot, 0deg)); }
+  100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+}
+
+/* --- DAFTARKAN ANIMASI KE MASING-MASING STICKER --- */
+.sticker {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Mengatur variabel rotasi awal asli kamu agar animasinya sinkron */
+.sticker.s1 { --rot: -6deg; animation: float 4s ease-in-out infinite; }
+.sticker.s2 { --rot: -4deg; animation: float-reverse 3s ease-in-out infinite; animation-delay: 0.5s; }
+.sticker.s3 { --rot: 8deg;  animation: float 4.5s ease-in-out infinite; animation-delay: 0.2s; }
+.sticker.s4 { --rot: 5deg;  animation: float-reverse 3.5s ease-in-out infinite; animation-delay: 0.7s; }
+
+/* --- EFEK KETIKA KURSOR MENYENTUH STICKER (HOVER) --- */
+.sticker:hover {
+  animation-play-state: paused; /* Berhenti mengapung saat didekati kursor */
+  transform: scale(1.08) rotate(0deg) !important; /* Stiker membesar sedikit dan melurus posisinya */
+  box-shadow: 12px 12px 0 var(--ink) !important; /* Efek bayangan neubrutalism-nya ikut memanjang */
+  z-index: 10; /* Memastikan stiker yang disentuh berada di paling depan */
+}
+
+/* Khusus sticker s2 dan s4 memakai warna bayangan yang berbeda sesuai css aslimu */
+.sticker.s2:hover { box-shadow: 12px 12px 0 var(--lav) !important; }
+.sticker.s4:hover { box-shadow: 12px 12px 0 var(--sun) !important; }
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="logo">Andini<span class="dot">.</span>AZWA</div>
+      <ul class="nav-links" :class="{open:menuOpen}">
+        <li><a href="#about" @click="menuOpen=false">Tentang</a></li>
+        <li><a href="#skills" @click="menuOpen=false">Keahlian</a></li>
+        <li><a href="#experience" @click="menuOpen=false">Pengalaman</a></li>
+        <li><a href="#goal" @click="menuOpen=false">Tujuan</a></li>
+        <li><a href="projects.html" class="cta">Projek →</a></li>
+      </ul>
+      <button class="hamburger" @click="menuOpen=!menuOpen">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="dots"></div>
+    <div class="container">
+      <div class="hero-text">
+        <div class="eyebrow"><span class="blob"></span> Open to learn & collaborate</div>
+        <h1>
+          Halo, saya<br/>
+          <span class="accent">{{ name }}
+            <svg viewBox="0 0 300 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M2 18 C 80 6, 220 6, 298 16" stroke="#FFC52E" stroke-width="14" fill="none" stroke-linecap="round"/></svg>
+          </span>
+        </h1>
+        <p class="sub">Lulusan <strong>{{ education }}</strong>, sedang merintis langkah menuju dunia <strong>{{ goal }}</strong> — memadukan kreativitas visual dengan rasa ingin tahu pada teknologi.</p>
+        <div class="btn-row">
+          <a href="projects.html" class="btn btn-solid">Jelajahi Projek</a>
+          <a href="#contact" class="btn btn-line">Hubungi Saya ↗</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="sticker s1">AAW <small>UI/UX • DESIGN</small></div>
+        <div class="sticker s2">"{{ motto }}" —<br> itu kalimat favoritku ✨</div>
+        <div class="sticker s3"> 🎨 Melukis <br>🏸 Badminton <br> 📔 Membaca</div>
+        <div class="sticker s4"><div class="tape"></div>Bible Reminder<br>Filipi 4 : 11 - 13</div>
+      </div>
+    </div>
+  </section>
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="dots" style="opacity:.04"></div>
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="num">01</div>
+          <h2 class="display">Tentang Saya</h2>
+        </div>
+        <p>Sedikit cerita tentang latar belakang, hal yang aku suka, dan apa yang menggerakkanku.</p>
+      </div>
+    <div class="about-grid">
+  
+  <div class="about-col">
+    <div class="about-card">
+      <div class="ic">🎓</div>
+      <h4>Pendidikan</h4>
+      <p>TK AR-RIZQI <br>(2010 - 2011)</p>
+      <br>
+      <p>SDN Harapan Jaya I <br>( 2011 - 2014)</p>
+      <br>
+      <p>MIS IKHWANUL MUSLIMIN II <br>( 2014 - 2017)</p>
+      <br>
+      <p>SAINT LUCIA JUNIOR HIGH SCHOOL <br>( 2017 - 2020 )</p>
+      <br>
+      <p>MIA - SAINT LUCIA HIGHSCHOOL <br>( 2020 - 2023 )</p>
+      <br>
+      <p>FOOD TECHNOLOGY - NORTH SUMATERA UNIVERSITY <br>( 2023 - 2024 )</p>
+      <br>
+      <p>INFORMATICS - <br>SATYA TERRA BHINNEKA UNIVERSITY <br>( 2025 - now )</p>
+    </div>
+  </div>
+
+  <div class="about-col">
+    <div class="about-card quote-card">
+      <div class="ic">💡</div>
+      <h4>Filosofi</h4>
+      <p class="hand" style="font-size: 2.2rem; transform: rotate(-1deg); padding-top: 10px;">
+        "{{ motto }}"
+      </p>
+      <span style="font-size: 0.85rem; opacity: 0.8; display: block; margin-top: 10px;">— Selalu jadi pengingat untuk berani mencoba hal baru.</span>
+    </div>
+
+    <div class="about-card">
+      <div class="ic">{{ hobbies[0].icon }}</div>
+      <h4>{{ hobbies[0].name }}</h4>
+      <p>{{ hobbies[0].desc }}</p>
+    </div>
+    <div class="about-card">
+      <div class="ic">{{ hobbies[1].icon }}</div>
+      <h4>{{ hobbies[1].name }}</h4>
+      <p>{{ hobbies[1].desc }}</p>
+    </div>
+  </div>
+
+  <div class="about-col">
+    <div class="about-card">
+      <div class="ic">🎯</div>
+      <h4>Target</h4>
+      <p>Menjadi {{ goal }} yang mampu merancang pengalaman digital yang bermakna.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="ic">{{ hobbies[2].icon }}</div>
+      <h4>{{ hobbies[2].name }}</h4>
+      <p>{{ hobbies[2].desc }}</p>
+    </div>
+    <div class="about-card">
+      <div class="ic">{{ hobbies[3].icon }}</div>
+      <h4>{{ hobbies[3].name }}</h4>
+      <p>{{ hobbies[3].desc }}</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="num">02</div>
+          <h2 class="display">Keahlian & Minat</h2>
+        </div>
+        <p>Kemampuan yang terus aku latih dan kembangkan setiap hari ga deng kalau mood aja ;]</p>
+      </div>
+      <div class="skills-wrap">
+        <div class="skill-pill" v-for="s in skills" :key="s.name" nonce="hero-visual">
+          <div class="ic">{{ s.icon }}</div>
+          <div>
+            <h4>{{ s.name }}</h4>
+            <p>{{ s.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:var(--paper); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="num">03</div>
+          <h2 class="display">Pengalaman</h2>
+        </div>
+        <p>Momen-momen yang membentuk perjalananku sejauh ini.</p>
+      </div>
+      <div class="exp-list">
+        <div class="exp-item" v-for="(e,i) in experiences" :key="e.title">
+          <div class="badge">{{ e.year }}</div>
+          <div class="body">
+            <h4>{{ e.title }}</h4>
+            <p>{{ e.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT TEASER -->
+  <section>
+    <div class="container">
+      <div class="proj-teaser">
+        <div class="sec-head" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+          <div class="num" style="margin:0 auto 10px;">04</div>
+          <h2 class="display">Galeri Projek</h2>
+        </div>
+        <p>Kumpulan karya dari tugas sekolah, eksplorasi coding, hingga rancangan desain aplikasi. Klik untuk melihat detail lengkap setiap projek.</p>
+        <div class="proj-grid-preview">
+          <div class="preview-chip" v-for="p in projectPreview" :key="p">{{ p }}</div>
+        </div>
+        <a href="projects.html" class="btn btn-solid">Buka Halaman Projek →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOAL -->
+  <section id="goal">
+    <div class="container goal">
+      <div>
+        <div>
+          <div class="num">05</div>
+          <h2 class="display">Langkah ke Depan</h2>
+        </div>
+        <p>Aku ingin terus belajar mendesain antarmuka yang tidak hanya indah, tapi juga mudah digunakan dan menyelesaikan masalah nyata pengguna.</p>
+        <p>Terbuka untuk kesempatan magang, proyek kolaborasi, maupun diskusi seputar desain dan teknologi.</p>
+        <div class="btn-row" style="margin-top:24px;">
+          <a href="#contact" class="btn btn-solid">Mari Terhubung</a>
+        </div>
+      </div>
+      <div class="goal-visual">
+        <div class="center-card">
+          <span class="hand">{{ goal }}</span>
+          <span>Itulah arah yang ingin aku tuju 🚀</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-logo">Andini<span class="dot">.</span>AZWA</div>
+          <p style="color:#cfc9bc; margin-top:8px; max-width:280px;">Terima kasih sudah berkunjung. <br>Mari terhubung dan berkolaborasi!</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://instagram.com/anazwa_99" target="_blank" title="Instagram">📷</a>
+          <a href="#" target="_blank" title="LinkedIn">in</a>
+          <a href="mailto:emailtujuan@example.com" target="_blank" title="Gmail">✉️</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 {{ name }}</span>
+        <span>Dibuat dengan Vue.js — Sketchbook Studio Theme</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data(){
+    return {
+      menuOpen: false,
+      name: 'Andini Azhara Waruwu',
+      education: 'Saint Lucia Chatolic High School',
+      goal: 'UI/UX Designer',
+      motto: 'Go Big or Go Home',
+      hobbies: [
+        { name: 'Melukis', icon: '🖌️', desc: 'Favorite chill time to healing' },
+        { name: 'Badminton', icon: '🏸', desc: 'not Pro but can battle with you' },
+        { name: 'Membaca', icon: '📚', desc: 'not serious topic of education, novel first' },
+        { name: 'Fotografi', icon: '📷', desc: 'vintage key' },
+      ],
+      skills: [
+        { name: 'Desain Visual', icon: '🎨', desc: 'Figma, AdobeXD, EasyWorship, Adobe Illustrator' },
+        { name: 'Bahasa Asing', icon: '🗣️', desc: 'English, Italia, Prancis' },
+        { name: 'Editing', icon: '✂️', desc: 'VSCO, Adobe Photoshop, Adobe Lightroom' },
+        { name: 'Fotografi', icon: '📷', desc: 'Belajar menemukan keindahan dalam hal-hal sederhana di sekitar kita' },
+        { name: 'Coding', icon: '👩‍💻', desc: 'Phyton, Java, SQL, GitHub, HTML, CSS, JavaScript' },
+      ],
+      experiences: [
+        { year: '2022', title: 'Speech Competition — Inspiring Ideas, Shaping the Future', desc: 'Lomba Hari Pendidikan Internasional'},
+        { year: '2022', title: 'Speech Competition — PSE Caritas Keuskupan Agung Medan', desc: 'Mengikuti lomba pidato bertema gizi dan pangan, memperingati Hari Pangan Sedunia' },
+        { year: '2023', title: 'Speech Competition — Darma Agung University', desc: 'Mengikuti lomba pidato bertema Pengembangan Objek Wisata di Sumatera Utara.' },
+        { year: '2023', title: 'Olimpiade Komputer — Universitas Negeri Medan', desc: 'Berpartisipasi dalam kompetisi komputer tingkat universitas, mengasah logika dan wawasan teknologi.' },
+        { year: '2023 - 2024', title: 'part of — IMTP USU', desc: ' Melakukan Pengerjaan Pendataan, Publikasi dan Dokumentasi dalam kegiatan.' },
+        { year: '2024 - now', title: 'part of — eCOM Global Vision', desc: ' Melakukan administrasi penjualan dengan membuat penawaran harga dan Invoice pada Toko CCTV dan Mesin Antrian.' },
+        { year: '2024 - now', title: 'part of — APON', desc: ' Membentuk Sistem Penjualan dan Sistem Pemesanan FnB' },
+        { year: '2024 - now', title: 'Organisasi', desc: 'Youth Of Rangers Indonesia, Korempa BNKP, Badminton Serumpun Team'}
+      ],
+      projectPreview: ['💻 Tugas TIK', '🐍 Kalkulator Python', '📝 Artikel Web', '🚨 SiagaID — UI/UX'],
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
